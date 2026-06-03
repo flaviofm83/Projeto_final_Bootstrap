@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Notícias</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="/css/estilo.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between mb-4">
+        <h2>Notícias Cadastradas</h2>
+
+        <a href="/formulario_inclusao_noticia"
+           class="btn btn-primary">
+           Nova Notícia
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Título</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                <% for(var i=0;i<noticias.length;i++){ %>
+
+                    <tr>
+                        <td><%= noticias[i].id_noticia %></td>
+
+                        <td>
+                            <a href="noticia?id_noticia=<%= noticias[i].id_noticia %>">
+                                <%= noticias[i].titulo %>
+                            </a>
+                        </td>
+                    </tr>
+
+                <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
